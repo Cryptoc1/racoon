@@ -33,7 +33,6 @@ jobs:
         with:
           cache: true
           cache-dependency-path: ./**/packages.lock.json
-          dotnet-quality: preview
           dotnet-version: 11.0.x
 
       - name: restore
@@ -61,7 +60,6 @@ jobs:
         with:
           cache: true
           cache-dependency-path: ./**/packages.lock.json
-          dotnet-quality: preview
           dotnet-version: 11.0.x
 
       - name: restore
@@ -148,7 +146,6 @@ jobs:
         with:
           cache: true
           cache-dependency-path: ./**/packages.lock.json
-          dotnet-quality: preview
           dotnet-version: 11.0.x
 
       - name: restore
@@ -173,7 +170,6 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           cache: false
-          dotnet-quality: preview
           dotnet-version: 11.0.x
 
       - name: download artifact
