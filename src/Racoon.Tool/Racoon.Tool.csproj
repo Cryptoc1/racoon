@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <Description>.NET CLI tool for connecting to RCON servers.</Description>
+    <Features Condition=" '$(TargetFramework)' == 'net11.0' ">$(Features);runtime-async=on</Features>
     <OutputType>Exe</OutputType>
     <MinVerTagPrefix>tool-v</MinVerTagPrefix>
     <PackAsTool>true</PackAsTool>
