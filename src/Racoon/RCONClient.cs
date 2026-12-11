@@ -141,6 +141,13 @@ public sealed class RCONClient( IPEndPoint endpoint, string password, RCONClient
                 }
             }
 
+            if( completed.Status is TaskStatus.Canceled )
+            {
+                throw completed.Exception?.InnerExceptions
+                    .OfType<TaskCanceledException>()
+                    .FirstOrDefault() ?? new( "The connection was closed before authentication could complete." );
+            }
+
             throw new RCONAuthenticationException();
         }
 
