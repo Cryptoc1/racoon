@@ -102,7 +102,7 @@ public sealed class RCONClient( IPEndPoint endpoint, string password, RCONClient
         }
 
         using( var combined = CancellationTokenSource.CreateLinkedTokenSource( cancellation ) )
-        using( combined.Token.Register( authenticationCompletion.SetCanceled, false ) )
+        using( combined.Token.Register( ( ) => authenticationCompletion.TrySetCanceled() ) )
         {
             connection = new RCONConnection( socket );
             connection.Disconnected += OnDisconnected;
@@ -261,7 +261,7 @@ public sealed class RCONClient( IPEndPoint endpoint, string password, RCONClient
         try
         {
             using( var cancellationSource = CancellationTokenSource.CreateLinkedTokenSource( cancellation ) )
-            using( cancellationSource.Token.Register( response.Cancel, false ) )
+            using( cancellationSource.Token.Register( response.Cancel ) )
             {
                 await connection.SendAsync( packet, cancellationSource.Token ).ConfigureAwait( false );
                 if( packet.Type is RCONPacketType.ExecCommand && options.UseKoraktorMethod )

@@ -30,9 +30,9 @@
     <AnalysisLevel>latest-recommended</AnalysisLevel>
 
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
-    <Net10Version>10.0.15</Net10Version>
-    <Net11Version>11.0.0</Net11Version>
-    <TargetSdkVersion>11.0.100</TargetSdkVersion>
+    <Net10Version>10.0.16</Net10Version>
+    <Net11Version>11.0.1</Net11Version>
+    <TargetSdkVersion>11.0.101</TargetSdkVersion>
   </PropertyGroup>
 
   <!-- Git Versioning + Metadata -->

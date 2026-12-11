@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Net.Sockets;
 
 namespace Racoon.Tests;
@@ -52,7 +52,7 @@ public sealed class RCONClientTests
             IPAddress.Loopback,
             27015,
             string.Empty,
-            new( TimeSpan.FromMilliseconds( 500 ) ) );
+            new() );
 
         var exception = await Assert.ThrowsAsync<RCONException>( ( ) => client.ConnectAsync() );
         Assert.IsType<TaskCanceledException>( exception.InnerException );
