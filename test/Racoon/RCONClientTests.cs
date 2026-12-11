@@ -12,7 +12,7 @@ public sealed class RCONClientTests
         using var accessor = await RCONServerAccessor.Acquire();
         _ = accessor.Server.ListenAsync();
 
-        using var client = new RCONClient( IPAddress.Loopback, 27015, "TEST", new( TimeSpan.Zero ) );
+        using var client = new RCONClient( IPAddress.Loopback, 27015, RCONServerAccessor.Password, new( TimeSpan.Zero ) );
         await client.ConnectAsync();
     }
 
@@ -51,8 +51,8 @@ public sealed class RCONClientTests
         using var client = new RCONClient(
             IPAddress.Loopback,
             27015,
-            string.Empty,
-            new() );
+            RCONServerAccessor.Password,
+            new( TimeSpan.FromMilliseconds( 500 ) ) );
 
         var exception = await Assert.ThrowsAsync<RCONException>( ( ) => client.ConnectAsync() );
         Assert.IsType<TaskCanceledException>( exception.InnerException );
@@ -73,7 +73,7 @@ public sealed class RCONClientTests
         using var accessor = await RCONServerAccessor.Acquire();
         _ = accessor.Server.ListenAsync();
 
-        using var client = new RCONClient( new( IPAddress.Loopback, 27015 ), "TEST" );
+        using var client = new RCONClient( new( IPAddress.Loopback, 27015 ), RCONServerAccessor.Password );
         var raised = await Assert.RaisesAsync<PacketReceivedEventArgs>(
             handler => client.PacketReceived += handler,
             handler => client.PacketReceived -= handler,
@@ -109,7 +109,7 @@ public sealed class RCONClientTests
 
         _ = accessor.Server.ListenAsync();
 
-        using var client = new RCONClient( new( IPAddress.Loopback, 27015 ), "TEST" );
+        using var client = new RCONClient( new( IPAddress.Loopback, 27015 ), RCONServerAccessor.Password );
         await client.ConnectAsync();
 
         var result = await client.SendCommandAsync( "TEST" );

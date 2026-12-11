@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 
 namespace Racoon.Tests;
 
@@ -16,7 +16,7 @@ public sealed class RCONServerTests
             handler => accessor.Server.Connection -= handler,
             async ( ) =>
             {
-                using var client = new RCONClient( new( IPAddress.Loopback, 27015 ), "TEST" );
+                using var client = new RCONClient( new( IPAddress.Loopback, 27015 ), RCONServerAccessor.Password );
                 await client.ConnectAsync();
             } );
 
@@ -56,7 +56,7 @@ public sealed class RCONServerTests
             handler => accessor.Server.PacketReceived -= handler,
             async ( ) =>
             {
-                using var client = new RCONClient( new( IPAddress.Loopback, 27015 ), "TEST" );
+                using var client = new RCONClient( new( IPAddress.Loopback, 27015 ), RCONServerAccessor.Password );
                 await client.ConnectAsync();
             } );
 
